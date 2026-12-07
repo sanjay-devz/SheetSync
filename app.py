@@ -35,6 +35,9 @@ def read_rows():
 
 
 @app.get('/')
+@app.get('/overview')
+@app.get('/roster')
+@app.get('/camp')
 def index():
     return render_template('index.html')
 

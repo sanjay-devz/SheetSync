@@ -4,6 +4,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "installCommand": "npm install",
+  "rewrites": [
+    { "source": "/overview", "destination": "/index.html" },
+    { "source": "/roster", "destination": "/index.html" },
+    { "source": "/camp", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -1,52 +1,314 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#172431"><meta name="description" content="A private enrollment and camp check-in dashboard stored on your device.">
-  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/static/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/static/icon.svg">
-  <title>Fieldnote — Enrollment desk</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152217">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Indian Army &amp; Cadet Enrollment Command Desk — private roster and field camp check-in stored on your device.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <title>SENA DESK — Indian Army Enrollment Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
+  <div class="tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+
   <aside class="sidebar">
-    <a class="brand" href="#overview" aria-label="Fieldnote home"><span class="brand-icon">F<span>·</span></span><span class="brand-name">fieldnote<small>ENROLLMENT DESK</small></span></a>
-    <div class="nav-label">WORKSPACE</div>
-    <nav class="tab-nav" aria-label="Main tabs">
-      <button class="nav-item active" data-tab="overview-view"><span class="nav-glyph">◫</span><span class="nav-text">Overview</span></button>
-      <button class="nav-item" data-tab="roster-view"><span class="nav-glyph">▦</span><span class="nav-text">Roster</span><span class="nav-count" id="nav-count">—</span></button>
-      <button class="nav-item" data-tab="camp-view"><span class="nav-glyph">✓</span><span class="nav-text">Camp check-in</span><span class="nav-count" id="camp-count">0</span></button>
+    <a class="brand" href="#overview" data-go="overview-view" aria-label="Sena Desk command overview">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
+          <path d="M18 3L31 8.5V18c0 8.5-5.5 14.2-13 16.5C10.5 32.2 5 26.5 5 18V8.5L18 3z" fill="#233a27" stroke="#e5b94c" stroke-width="2.2"/>
+          <path d="M18 9.5l2.3 4.8 5.3.7-3.9 3.7 1 5.3L18 21.4 13.3 24l1-5.3-3.9-3.7 5.3-.7L18 9.5z" fill="#e5b94c"/>
+        </svg>
+      </span>
+      <span class="brand-name">SENA DESK<small>BHARATIYA SENA · COMMAND</small></span>
+    </a>
+
+    <div class="nav-label">COMMAND SECTOR</div>
+    <nav class="tab-nav" aria-label="Main navigation">
+      <button type="button" class="nav-item active" data-tab="overview-view">
+        <span class="nav-glyph" aria-hidden="true">◫</span>
+        <span class="nav-text">Command HQ</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="roster-view">
+        <span class="nav-glyph" aria-hidden="true">▦</span>
+        <span class="nav-text">Cadet Roster</span>
+        <span class="nav-count" id="nav-count">0</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="camp-view">
+        <span class="nav-glyph" aria-hidden="true">✓</span>
+        <span class="nav-text">Camp Checklist</span>
+        <span class="nav-count" id="camp-count">0</span>
+      </button>
     </nav>
-    <div class="sidebar-bottom"><div class="sync-badge"><span class="live-dot"></span><span id="connection-label">Device storage<small id="source-name">Waiting for workbook</small></span></div><div class="profile"><div class="profile-avatar">SD</div><span><b>SheetSync</b><small>Private workspace</small></span></div></div>
+
+    <div class="sidebar-bottom">
+      <div class="sync-badge">
+        <span class="live-dot"></span>
+        <span id="connection-label">Device Vault<small id="source-name">Waiting for workbook</small></span>
+      </div>
+      <div class="profile">
+        <div class="profile-avatar">IN</div>
+        <span><b>SheetSync Command</b><small>Offline-ready · Secure</small></span>
+      </div>
+    </div>
   </aside>
+
   <main class="main">
-    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="crumb-name">Overview</b></div><div class="top-right"><span class="updated"><span class="live-dot"></span><span id="last-updated">Stored on this device</span></span><label class="import-btn" for="workbook-file"><span>↑</span> Import sheet<input id="workbook-file" type="file" accept=".xls,.xlsx,.xlsm,.csv" hidden></label></div></header>
+    <header class="topbar">
+      <div class="crumb">SENA DESK <span>/</span> <b id="crumb-name">Command HQ</b></div>
+      <div class="top-right">
+        <span class="updated"><span class="live-dot"></span><span id="last-updated">Stored on device</span></span>
+        <label class="import-btn" for="workbook-file">
+          <span aria-hidden="true">↑</span> Import Sheet
+          <input id="workbook-file" class="visually-hidden" type="file" accept=".xls,.xlsx,.xlsm,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
+        </label>
+      </div>
+    </header>
 
     <section class="view-panel" id="overview-view">
-      <section class="hero"><div><div class="eyebrow"><span></span> YOUR ENROLLMENT, AT A GLANCE</div><h1>Good day<span class="period">.</span><br><span class="hero-sub">Here’s where your roster stands.</span></h1><p>A live view of the people and progress inside your enrollment sheet.</p></div><button class="jump-btn" data-go="roster-view">Explore roster <span>↗</span></button><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-spark">✳</div><div class="hero-index">01 <i>—</i> 04</div></section>
-      <section class="stats" aria-label="Enrollment summary"><article class="stat-card"><div class="stat-top"><span class="stat-label">TOTAL ENROLLED</span><span class="stat-icon lavender">↗</span></div><div class="stat-number" id="total">—</div><div class="stat-foot">People in this workbook</div><div class="stat-swoosh swoosh-lavender"></div></article><article class="stat-card"><div class="stat-top"><span class="stat-label">APPROVED</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="approved">—</div><div class="stat-foot"><span class="status-dot"></span><span id="approved-caption">Approved by unit</span></div><div class="stat-swoosh swoosh-green"></div></article><article class="stat-card"><div class="stat-top"><span class="stat-label">DISTRICTS</span><span class="stat-icon amber">⌖</span></div><div class="stat-number" id="districts">—</div><div class="stat-foot">Unique home districts</div><div class="stat-swoosh swoosh-amber"></div></article><article class="stat-card"><div class="stat-top"><span class="stat-label">GROUP HQ</span><span class="stat-icon blue">⌂</span></div><div class="stat-word" id="group-hq">—</div><div class="stat-foot">Coordinating unit</div><div class="stat-swoosh swoosh-blue"></div></article></section>
-      <section class="insights"><article class="panel district-panel"><div class="panel-heading"><div><div class="panel-overline">WHERE THEY’RE FROM</div><h2>Home districts</h2></div><button class="text-link" data-go="roster-view">Full roster <span>↗</span></button></div><div id="district-chart" class="district-chart" role="img" aria-label="Students by district"></div><div id="district-empty" class="empty-chart">Import your enrollment sheet to see district totals.</div></article><article class="panel snapshot-panel"><div class="panel-heading"><div><div class="panel-overline">AT A GLANCE</div><h2>Roster snapshot</h2></div><span class="snapshot-icon">✳</span></div><div class="snapshot-intro">A quick read on this group’s enrollment activity.</div><div class="snapshot-row"><span class="snapshot-mark teal">◎</span><span>Top sport</span><b id="top-sport">—</b></div><div class="snapshot-row"><span class="snapshot-mark peach">↗</span><span>Top locality</span><b id="top-locality">—</b></div><div class="snapshot-row"><span class="snapshot-mark violet">◷</span><span>Roster coverage</span><b id="coverage">—</b></div><div class="snapshot-note"><span>✳</span><span id="snapshot-note">Import a workbook to get started.</span></div></article></section>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> JAI HIND · INDIAN ARMY ENROLLMENT COMMAND</div>
+          <h1>Command Readiness<span class="period">.</span><br><span class="hero-sub">Live Cadet &amp; Regimental Roster</span></h1>
+          <p>Operational overview of enrolled personnel, district strength, and field camp deployment.</p>
+          <div class="hero-actions">
+            <button type="button" class="jump-btn" data-go="roster-view">Inspect Roster <span>↗</span></button>
+            <button type="button" class="jump-btn jump-btn-gold" data-go="camp-view">Camp Checklists <span>✓</span></button>
+          </div>
+        </div>
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-spark">★</div>
+        </div>
+        <div class="hero-index">SECTOR 01 <i>—</i> HQ</div>
+      </section>
+
+      <section class="stats" aria-label="Enrollment summary">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">TOTAL PERSONNEL</span><span class="stat-icon olive">★</span></div>
+          <div class="stat-number" id="total">0</div>
+          <div class="stat-foot">Records in active workbook</div>
+          <div class="stat-swoosh swoosh-olive"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">CLEARED / APPROVED</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-number" id="approved">0</div>
+          <div class="stat-foot"><span class="status-dot"></span><span id="approved-caption">0% cleared by unit</span></div>
+          <div class="stat-swoosh swoosh-green"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">DISTRICTS</span><span class="stat-icon saffron">⌖</span></div>
+          <div class="stat-number" id="districts">0</div>
+          <div class="stat-foot">Home recruitment zones</div>
+          <div class="stat-swoosh swoosh-saffron"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">GROUP HQ</span><span class="stat-icon navy">⌂</span></div>
+          <div class="stat-word" id="group-hq">—</div>
+          <div class="stat-foot">Commanding battalion / unit</div>
+          <div class="stat-swoosh swoosh-navy"></div>
+        </article>
+      </section>
+
+      <section class="insights">
+        <article class="panel district-panel">
+          <div class="panel-heading">
+            <div><div class="panel-overline">DEPLOYMENT STRENGTH</div><h2>District Distribution</h2></div>
+            <button type="button" class="text-link" data-go="roster-view">Full roster <span>↗</span></button>
+          </div>
+          <div id="district-chart" class="district-chart" role="img" aria-label="Personnel by district"></div>
+          <div id="district-empty" class="empty-chart">
+            <p>Import your enrollment Excel sheet to inspect district strength.</p>
+            <label class="primary-btn empty-import-btn" for="workbook-file"><span>↑</span> Import Excel Sheet</label>
+          </div>
+        </article>
+
+        <article class="panel snapshot-panel">
+          <div class="panel-heading">
+            <div><div class="panel-overline">BATTALION BRIEF</div><h2>Unit Snapshot</h2></div>
+            <span class="snapshot-icon">★</span>
+          </div>
+          <div class="snapshot-intro">Key operational indicators from the active roster.</div>
+          <div class="snapshot-row"><span class="snapshot-mark green">◎</span><span>Top Discipline / Sport</span><b id="top-sport">—</b></div>
+          <div class="snapshot-row"><span class="snapshot-mark saffron">↗</span><span>Primary Locality</span><b id="top-locality">—</b></div>
+          <div class="snapshot-row"><span class="snapshot-mark navy">◷</span><span>ID Coverage</span><b id="coverage">—</b></div>
+          <div class="snapshot-note"><span>★</span><span id="snapshot-note">Import a workbook to activate command metrics.</span></div>
+        </article>
+      </section>
     </section>
 
     <section class="view-panel" id="roster-view" hidden>
-      <section class="directory"><div class="directory-heading"><div><div class="panel-overline">THE PEOPLE BEHIND THE PROGRESS</div><h1>Enrollment roster <span class="count-pill" id="record-count">0</span></h1><p>Search and explore student records in your workbook.</p></div><button class="export-btn" id="export"><span>↓</span> Export CSV</button></div><div class="toolbar"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search name, ID, district…" autocomplete="off"><kbd>⌘ K</kbd></label><label class="filter-select"><span class="filter-glyph">⌄</span><select id="status-filter" aria-label="Filter by enrollment status"><option value="">All statuses</option></select></label><label class="filter-select"><span class="filter-glyph">⌄</span><select id="district-filter" aria-label="Filter by district"><option value="">All districts</option></select></label><span id="result-label" class="result-label"></span></div><div id="table-wrap" class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ENROLLMENT ID</th><th>DISTRICT</th><th>SPORT / ACTIVITY</th><th>STATUS</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="roster-body"></tbody></table><div id="no-results" class="no-results" hidden><span>⌕</span><b>No students found</b><small>Try changing your search or filters.</small></div></div><div class="table-footer"><span id="page-info">Import your workbook to load the roster.</span><div class="pagination"><button id="prev-page" aria-label="Previous page">←</button><span id="page-number">1</span><button id="next-page" aria-label="Next page">→</button></div></div></section>
+      <section class="directory">
+        <div class="directory-heading">
+          <div>
+            <div class="panel-overline">ACTIVE SERVICE RECORDS</div>
+            <h1>Cadet Enrollment Roster <span class="count-pill" id="record-count">0</span></h1>
+            <p>Search, filter, and inspect personnel dossiers in your workbook.</p>
+          </div>
+          <button type="button" class="export-btn" id="export"><span>↓</span> Export CSV</button>
+        </div>
+
+        <div class="toolbar">
+          <label class="searchbox">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search name, ID, district, school…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <label class="filter-select">
+            <span class="filter-glyph" aria-hidden="true">⌄</span>
+            <select id="status-filter" aria-label="Filter by enrollment status"><option value="">All statuses</option></select>
+          </label>
+          <label class="filter-select">
+            <span class="filter-glyph" aria-hidden="true">⌄</span>
+            <select id="district-filter" aria-label="Filter by district"><option value="">All districts</option></select>
+          </label>
+          <span id="result-label" class="result-label"></span>
+        </div>
+
+        <div id="table-wrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PERSONNEL</th>
+                <th>ENROLLMENT ID</th>
+                <th>DISTRICT</th>
+                <th>SPORT / ACTIVITY</th>
+                <th>STATUS</th>
+                <th><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="roster-body"></tbody>
+          </table>
+          <div id="no-results" class="no-results" hidden>
+            <span aria-hidden="true">⌕</span>
+            <b id="no-results-title">No personnel found</b>
+            <small id="no-results-sub">Try clearing your search or filters.</small>
+            <label id="roster-empty-import" class="primary-btn empty-import-btn" for="workbook-file" hidden><span>↑</span> Import Excel Sheet</label>
+          </div>
+        </div>
+
+        <div class="table-footer">
+          <span id="page-info">Import your workbook to load the roster.</span>
+          <div class="pagination">
+            <button type="button" id="prev-page" aria-label="Previous page">←</button>
+            <span id="page-number">1 / 1</span>
+            <button type="button" id="next-page" aria-label="Next page">→</button>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section class="view-panel" id="camp-view" hidden>
-      <section class="camp-page"><div class="camp-heading"><div><div class="panel-overline">FIELD CHECK-IN</div><h1>Camp lists</h1><p>Choose who’s going, set the checks, and track each person as they arrive.</p></div><button id="new-camp" class="primary-btn"><span>＋</span> New camp list</button></div>
-        <div id="camp-empty" class="camp-empty panel"><div class="camp-empty-icon">✓</div><h2>Keep a camp list close at hand</h2><p>Create a named list, pick members from your roster, then check off arrival and any details you need to track.</p><button class="primary-btn" data-create-camp>Create your first list <span>↗</span></button></div>
-        <div id="camp-layout" class="camp-layout" hidden><aside class="camp-list-panel panel"><div class="camp-list-head"><div><div class="panel-overline">YOUR LISTS</div><h2>Camp groups</h2></div><button class="add-list-btn" data-create-camp aria-label="Create camp list">＋</button></div><div id="camp-list-items" class="camp-list-items"></div></aside><section class="camp-detail panel" id="camp-detail"></section></div>
+      <section class="camp-page">
+        <div class="camp-heading">
+          <div>
+            <div class="panel-overline">FIELD DEPLOYMENT CHECK-IN</div>
+            <h1>Camp Checklists</h1>
+            <p>Assign cadets to camp rosters, define inspection checks, and mark readiness on the ground.</p>
+          </div>
+          <button type="button" id="new-camp" class="primary-btn"><span>＋</span> New Camp List</button>
+        </div>
+
+        <div id="camp-empty" class="camp-empty panel">
+          <div class="camp-empty-icon">✓</div>
+          <h2>No Camp Lists Active</h2>
+          <p id="camp-empty-copy">Create a named camp list, select cadets from your roster, and track inspection checks as personnel report in.</p>
+          <div class="camp-empty-actions">
+            <button type="button" class="primary-btn" data-create-camp>Create First Camp List <span>↗</span></button>
+            <label id="camp-empty-import" class="outline-btn empty-import-btn" for="workbook-file" hidden><span>↑</span> Import Sheet First</label>
+          </div>
+        </div>
+
+        <div id="camp-layout" class="camp-layout" hidden>
+          <aside class="camp-list-panel panel">
+            <div class="camp-list-head">
+              <div><div class="panel-overline">ACTIVE ROSTERS</div><h2>Camp Units</h2></div>
+              <button type="button" class="add-list-btn" data-create-camp aria-label="Create new camp list">＋</button>
+            </div>
+            <div id="camp-list-items" class="camp-list-items"></div>
+          </aside>
+          <section class="camp-detail panel" id="camp-detail"></section>
+        </div>
       </section>
     </section>
-    <footer class="footer"><span>FIELDNOTE <i>·</i> PRIVATE ENROLLMENT DESK</span><span>Lists and check-ins stay on this device <span class="footer-dot">●</span></span></footer>
+
+    <footer class="footer">
+      <span>SENA DESK <i>·</i> INDIAN ARMY ENROLLMENT COMMAND</span>
+      <span>Data stays offline on this device <span class="footer-dot">●</span></span>
+    </footer>
   </main>
-  <dialog id="student-dialog" class="student-dialog"><div id="dialog-content"></div></dialog>
-  <dialog id="camp-builder" class="camp-builder"><form id="camp-form" method="dialog"><div class="builder-top"><div><div class="panel-overline">START A NEW CHECK-IN</div><h2>Create a camp list</h2><p>Pick the group and details to follow.</p></div><button class="dialog-close" type="button" data-close-builder aria-label="Close">×</button></div><label class="form-field"><span>List name</span><input id="camp-name" type="text" placeholder="e.g. December camp" maxlength="60" required></label><label class="form-field"><span>What do you need to check?</span><textarea id="camp-checks" rows="4" placeholder="One check per line" required>Arrived
+
+  <dialog id="student-dialog" class="student-dialog">
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <dialog id="camp-builder" class="camp-builder">
+    <form id="camp-form" novalidate>
+      <div class="builder-top">
+        <div>
+          <div class="panel-overline" id="builder-overline">FIELD CAMP SETUP</div>
+          <h2 id="builder-title">Create Camp Checklist</h2>
+          <p id="builder-subtitle">Select cadets and define inspection items.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close-builder aria-label="Close">×</button>
+      </div>
+
+      <div class="builder-body">
+        <div id="builder-error" class="builder-error" role="alert" hidden></div>
+
+        <label class="form-field">
+          <span>Camp / List Name</span>
+          <input id="camp-name" type="text" placeholder="e.g. Republic Day ATC Camp" maxlength="60">
+        </label>
+
+        <label class="form-field">
+          <span>Inspection / Check-in Items</span>
+          <textarea id="camp-checks" rows="4" placeholder="One check per line">Arrived
 Hair cut
 Nails trimmed
-Shaved</textarea><small>One check per line. Add or remove anything for this camp.</small></label><div class="member-pick-heading"><div><b>Select members</b><small id="selection-count">0 selected</small></div><button type="button" id="select-visible" class="text-link">Select visible</button></div><label class="searchbox picker-search"><span>⌕</span><input id="member-search" type="search" placeholder="Find a student…" autocomplete="off"></label><div id="member-picker" class="member-picker"><div class="picker-placeholder">Import your workbook to select students.</div></div><div class="builder-actions"><button type="button" class="secondary-btn" data-close-builder>Cancel</button><button type="submit" class="primary-btn">Create list <span>↗</span></button></div></form></dialog>
+Shaved</textarea>
+          <small>One item per line (or comma-separated). Edit anytime.</small>
+        </label>
+
+        <div class="member-pick-heading">
+          <div>
+            <b>Add Cadets to Checklist</b>
+            <small id="selection-count">0 selected</small>
+          </div>
+          <div class="picker-tools">
+            <button type="button" id="toggle-selected-only" class="chip-btn" aria-pressed="false">Selected only</button>
+            <button type="button" id="select-visible" class="chip-btn">Select visible</button>
+            <button type="button" id="clear-selected" class="chip-btn">Clear</button>
+          </div>
+        </div>
+
+        <label class="searchbox picker-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="member-search" type="search" placeholder="Search name, ID, district, unit…" autocomplete="off">
+        </label>
+
+        <div id="member-picker" class="member-picker">
+          <div class="picker-placeholder">Import your workbook to select cadets.</div>
+        </div>
+      </div>
+
+      <div class="builder-actions">
+        <button type="button" class="secondary-btn" data-close-builder>Cancel</button>
+        <button type="submit" id="builder-submit" class="primary-btn">Create List <span>↗</span></button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/static/vendor/xlsx.full.min.js"></script><script src="/static/app.js" defer></script>
+  <script src="/static/vendor/xlsx.full.min.js"></script>
+  <script src="/static/app.js" defer></script>
 </body>
 </html>
