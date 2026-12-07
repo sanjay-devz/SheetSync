@@ -1,0 +1,17 @@
+{
+  "name": "Fieldnote Enrollment Desk",
+  "short_name": "Fieldnote",
+  "description": "Private enrollment roster and camp check-in lists stored on this device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f8f6",
+  "theme_color": "#172431",
+  "icons": [{
+    "src": "/static/icon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}
