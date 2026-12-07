@@ -1,36 +1,42 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#152217">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Indian Army &amp; Cadet Enrollment Command Desk — private roster and field camp check-in stored on your device.">
+  <meta name="description"
+    content="BIT NCC Army Wing (Boys) Senior Division — cadet enrollment roster and camp check-in stored on your device.">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/static/icon.svg">
-  <title>SENA DESK — Indian Army Enrollment Command</title>
+  <title>BIT NCC — Army Wing (Boys) Command Desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
+
 <body>
   <div class="tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <aside class="sidebar">
-    <a class="brand" href="#overview" data-go="overview-view" aria-label="Sena Desk command overview">
+    <a class="brand" href="#overview" data-go="overview-view" aria-label="BIT NCC Army Wing Boys command overview">
       <span class="brand-icon" aria-hidden="true">
         <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
-          <path d="M18 3L31 8.5V18c0 8.5-5.5 14.2-13 16.5C10.5 32.2 5 26.5 5 18V8.5L18 3z" fill="#233a27" stroke="#e5b94c" stroke-width="2.2"/>
-          <path d="M18 9.5l2.3 4.8 5.3.7-3.9 3.7 1 5.3L18 21.4 13.3 24l1-5.3-3.9-3.7 5.3-.7L18 9.5z" fill="#e5b94c"/>
+          <path d="M18 3L31 8.5V18c0 8.5-5.5 14.2-13 16.5C10.5 32.2 5 26.5 5 18V8.5L18 3z" fill="#233a27"
+            stroke="#e5b94c" stroke-width="2.2" />
+          <path d="M18 9.5l2.3 4.8 5.3.7-3.9 3.7 1 5.3L18 21.4 13.3 24l1-5.3-3.9-3.7 5.3-.7L18 9.5z" fill="#e5b94c" />
         </svg>
       </span>
-      <span class="brand-name">SENA DESK<small>BHARATIYA SENA · COMMAND</small></span>
+      <span class="brand-name">BIT NCC<small>ARMY WING · SD BOYS</small></span>
     </a>
 
-    <div class="nav-label">COMMAND SECTOR</div>
+    <div class="nav-label">NCC WING COMMAND</div>
     <nav class="tab-nav" aria-label="Main navigation">
       <button type="button" class="nav-item active" data-tab="overview-view">
         <span class="nav-glyph" aria-hidden="true">◫</span>
@@ -54,20 +60,21 @@
         <span id="connection-label">Device Vault<small id="source-name">Waiting for workbook</small></span>
       </div>
       <div class="profile">
-        <div class="profile-avatar">IN</div>
-        <span><b>SheetSync Command</b><small>Offline-ready · Secure</small></span>
+        <div class="profile-avatar">NCC</div>
+        <span><b>BIT NCC Army Wing</b><small>SD Boys · Offline Ready</small></span>
       </div>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div class="crumb">SENA DESK <span>/</span> <b id="crumb-name">Command HQ</b></div>
+      <div class="crumb">BIT NCC ARMY BOYS <span>/</span> <b id="crumb-name">Command HQ</b></div>
       <div class="top-right">
         <span class="updated"><span class="live-dot"></span><span id="last-updated">Stored on device</span></span>
         <label class="import-btn" for="workbook-file">
           <span aria-hidden="true">↑</span> Import Sheet
-          <input id="workbook-file" class="visually-hidden" type="file" accept=".xls,.xlsx,.xlsm,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
+          <input id="workbook-file" class="visually-hidden" type="file"
+            accept=".xls,.xlsx,.xlsm,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
         </label>
       </div>
     </header>
@@ -75,12 +82,13 @@
     <section class="view-panel" id="overview-view">
       <section class="hero">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> JAI HIND · INDIAN ARMY ENROLLMENT COMMAND</div>
-          <h1>Command Readiness<span class="period">.</span><br><span class="hero-sub">Live Cadet &amp; Regimental Roster</span></h1>
-          <p>Operational overview of enrolled personnel, district strength, and field camp deployment.</p>
+          <div class="eyebrow"><span></span> UNITY AND DISCIPLINE · NCC ARMY WING (BOYS)</div>
+          <h1>BIT NCC Command<span class="period">.</span><br><span class="hero-sub">Army Wing (Boys) · Senior Division</span></h1>
+          <p>Live cadet strength, unit approval status, district overview, and camp attendance for Army Wing Boys.</p>
           <div class="hero-actions">
-            <button type="button" class="jump-btn" data-go="roster-view">Inspect Roster <span>↗</span></button>
-            <button type="button" class="jump-btn jump-btn-gold" data-go="camp-view">Camp Checklists <span>✓</span></button>
+            <button type="button" class="jump-btn" data-go="roster-view">Inspect Cadets <span>↗</span></button>
+            <button type="button" class="jump-btn jump-btn-gold" data-go="camp-view">Camp Checklists
+              <span>✓</span></button>
           </div>
         </div>
         <div class="hero-emblem" aria-hidden="true">
@@ -88,32 +96,35 @@
           <div class="hero-orbit orbit-two"></div>
           <div class="hero-spark">★</div>
         </div>
-        <div class="hero-index">SECTOR 01 <i>—</i> HQ</div>
+        <div class="hero-index">SD BOYS <i>—</i> ARMY WING</div>
       </section>
 
       <section class="stats" aria-label="Enrollment summary">
         <article class="stat-card">
-          <div class="stat-top"><span class="stat-label">TOTAL PERSONNEL</span><span class="stat-icon olive">★</span></div>
+          <div class="stat-top"><span class="stat-label">TOTAL SD CADETS</span><span class="stat-icon olive">★</span>
+          </div>
           <div class="stat-number" id="total">0</div>
-          <div class="stat-foot">Records in active workbook</div>
+          <div class="stat-foot">Boys in active NCC workbook</div>
           <div class="stat-swoosh swoosh-olive"></div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span class="stat-label">CLEARED / APPROVED</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-top"><span class="stat-label">APPROVED BY UNIT</span><span class="stat-icon green">✓</span>
+          </div>
           <div class="stat-number" id="approved">0</div>
-          <div class="stat-foot"><span class="status-dot"></span><span id="approved-caption">0% cleared by unit</span></div>
+          <div class="stat-foot"><span class="status-dot"></span><span id="approved-caption">0% cleared by NCC unit</span>
+          </div>
           <div class="stat-swoosh swoosh-green"></div>
         </article>
         <article class="stat-card">
           <div class="stat-top"><span class="stat-label">DISTRICTS</span><span class="stat-icon saffron">⌖</span></div>
           <div class="stat-number" id="districts">0</div>
-          <div class="stat-foot">Home recruitment zones</div>
+          <div class="stat-foot">Cadet home districts</div>
           <div class="stat-swoosh swoosh-saffron"></div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span class="stat-label">GROUP HQ</span><span class="stat-icon navy">⌂</span></div>
+          <div class="stat-top"><span class="stat-label">NCC GROUP HQ</span><span class="stat-icon navy">⌂</span></div>
           <div class="stat-word" id="group-hq">—</div>
-          <div class="stat-foot">Commanding battalion / unit</div>
+          <div class="stat-foot">Commanding Group / Battalion</div>
           <div class="stat-swoosh swoosh-navy"></div>
         </article>
       </section>
@@ -121,26 +132,36 @@
       <section class="insights">
         <article class="panel district-panel">
           <div class="panel-heading">
-            <div><div class="panel-overline">DEPLOYMENT STRENGTH</div><h2>District Distribution</h2></div>
+            <div>
+              <div class="panel-overline">CADET STRENGTH</div>
+              <h2>District Distribution</h2>
+            </div>
             <button type="button" class="text-link" data-go="roster-view">Full roster <span>↗</span></button>
           </div>
-          <div id="district-chart" class="district-chart" role="img" aria-label="Personnel by district"></div>
+          <div id="district-chart" class="district-chart" role="img" aria-label="Cadets by district"></div>
           <div id="district-empty" class="empty-chart">
-            <p>Import your enrollment Excel sheet to inspect district strength.</p>
+            <p>Import your NCC Army Wing Boys Excel sheet to inspect district strength.</p>
             <label class="primary-btn empty-import-btn" for="workbook-file"><span>↑</span> Import Excel Sheet</label>
           </div>
         </article>
 
         <article class="panel snapshot-panel">
           <div class="panel-heading">
-            <div><div class="panel-overline">BATTALION BRIEF</div><h2>Unit Snapshot</h2></div>
+            <div>
+              <div class="panel-overline">COMPANY BRIEF</div>
+              <h2>Army Wing Snapshot</h2>
+            </div>
             <span class="snapshot-icon">★</span>
           </div>
-          <div class="snapshot-intro">Key operational indicators from the active roster.</div>
-          <div class="snapshot-row"><span class="snapshot-mark green">◎</span><span>Top Discipline / Sport</span><b id="top-sport">—</b></div>
-          <div class="snapshot-row"><span class="snapshot-mark saffron">↗</span><span>Primary Locality</span><b id="top-locality">—</b></div>
-          <div class="snapshot-row"><span class="snapshot-mark navy">◷</span><span>ID Coverage</span><b id="coverage">—</b></div>
-          <div class="snapshot-note"><span>★</span><span id="snapshot-note">Import a workbook to activate command metrics.</span></div>
+          <div class="snapshot-intro">Key metrics for BIT NCC Army Wing (Boys) cadets.</div>
+          <div class="snapshot-row"><span class="snapshot-mark green">◎</span><span>Top Sport / Drill</span><b
+              id="top-sport">—</b></div>
+          <div class="snapshot-row"><span class="snapshot-mark saffron">↗</span><span>Primary Locality</span><b
+              id="top-locality">—</b></div>
+          <div class="snapshot-row"><span class="snapshot-mark navy">◷</span><span>NCC Enrollment IDs</span><b
+              id="coverage">—</b></div>
+          <div class="snapshot-note"><span>★</span><span id="snapshot-note">Import the NCC workbook to activate wing
+              metrics.</span></div>
         </article>
       </section>
     </section>
@@ -149,9 +170,9 @@
       <section class="directory">
         <div class="directory-heading">
           <div>
-            <div class="panel-overline">ACTIVE SERVICE RECORDS</div>
-            <h1>Cadet Enrollment Roster <span class="count-pill" id="record-count">0</span></h1>
-            <p>Search, filter, and inspect personnel dossiers in your workbook.</p>
+            <div class="panel-overline">ARMY WING (BOYS) SERVICE RECORDS</div>
+            <h1>SD Boys Cadet Roster <span class="count-pill" id="record-count">0</span></h1>
+            <p>Search, filter, and inspect NCC Army Wing Boys cadet dossiers and ANO details.</p>
           </div>
           <button type="button" class="export-btn" id="export"><span>↓</span> Export CSV</button>
         </div>
@@ -164,11 +185,15 @@
           </label>
           <label class="filter-select">
             <span class="filter-glyph" aria-hidden="true">⌄</span>
-            <select id="status-filter" aria-label="Filter by enrollment status"><option value="">All statuses</option></select>
+            <select id="status-filter" aria-label="Filter by enrollment status">
+              <option value="">All statuses</option>
+            </select>
           </label>
           <label class="filter-select">
             <span class="filter-glyph" aria-hidden="true">⌄</span>
-            <select id="district-filter" aria-label="Filter by district"><option value="">All districts</option></select>
+            <select id="district-filter" aria-label="Filter by district">
+              <option value="">All districts</option>
+            </select>
           </label>
           <span id="result-label" class="result-label"></span>
         </div>
@@ -177,11 +202,11 @@
           <table>
             <thead>
               <tr>
-                <th>PERSONNEL</th>
-                <th>ENROLLMENT ID</th>
+                <th>CADET</th>
+                <th>NCC ENROLLMENT ID</th>
                 <th>DISTRICT</th>
-                <th>SPORT / ACTIVITY</th>
-                <th>STATUS</th>
+                <th>SPORT / NCC ACTIVITY</th>
+                <th>UNIT STATUS</th>
                 <th><span class="visually-hidden">Actions</span></th>
               </tr>
             </thead>
@@ -191,7 +216,8 @@
             <span aria-hidden="true">⌕</span>
             <b id="no-results-title">No personnel found</b>
             <small id="no-results-sub">Try clearing your search or filters.</small>
-            <label id="roster-empty-import" class="primary-btn empty-import-btn" for="workbook-file" hidden><span>↑</span> Import Excel Sheet</label>
+            <label id="roster-empty-import" class="primary-btn empty-import-btn" for="workbook-file"
+              hidden><span>↑</span> Import Excel Sheet</label>
           </div>
         </div>
 
@@ -210,9 +236,9 @@
       <section class="camp-page">
         <div class="camp-heading">
           <div>
-            <div class="panel-overline">FIELD DEPLOYMENT CHECK-IN</div>
+            <div class="panel-overline">ATC / CATC / RDC CAMP CHECK-IN</div>
             <h1>Camp Checklists</h1>
-            <p>Assign cadets to camp rosters, define inspection checks, and mark readiness on the ground.</p>
+            <p>Assign Army Wing Boys cadets to camps, track parade &amp; turnout checks, and mark arrival.</p>
           </div>
           <button type="button" id="new-camp" class="primary-btn"><span>＋</span> New Camp List</button>
         </div>
@@ -220,17 +246,21 @@
         <div id="camp-empty" class="camp-empty panel">
           <div class="camp-empty-icon">✓</div>
           <h2>No Camp Lists Active</h2>
-          <p id="camp-empty-copy">Create a named camp list, select cadets from your roster, and track inspection checks as personnel report in.</p>
+          <p id="camp-empty-copy">Create a camp checklist, select SD Boys cadets from your roster, and verify haircut, shave, uniform, and arrival on the ground.</p>
           <div class="camp-empty-actions">
             <button type="button" class="primary-btn" data-create-camp>Create First Camp List <span>↗</span></button>
-            <label id="camp-empty-import" class="outline-btn empty-import-btn" for="workbook-file" hidden><span>↑</span> Import Sheet First</label>
+            <label id="camp-empty-import" class="outline-btn empty-import-btn" for="workbook-file" hidden><span>↑</span>
+              Import Sheet First</label>
           </div>
         </div>
 
         <div id="camp-layout" class="camp-layout" hidden>
           <aside class="camp-list-panel panel">
             <div class="camp-list-head">
-              <div><div class="panel-overline">ACTIVE ROSTERS</div><h2>Camp Units</h2></div>
+              <div>
+                <div class="panel-overline">ACTIVE ROSTERS</div>
+                <h2>Camp Units</h2>
+              </div>
               <button type="button" class="add-list-btn" data-create-camp aria-label="Create new camp list">＋</button>
             </div>
             <div id="camp-list-items" class="camp-list-items"></div>
@@ -241,7 +271,7 @@
     </section>
 
     <footer class="footer">
-      <span>SENA DESK <i>·</i> INDIAN ARMY ENROLLMENT COMMAND</span>
+      <span>BIT NCC <i>·</i> ARMY WING (BOYS) SENIOR DIVISION</span>
       <span>Data stays offline on this device <span class="footer-dot">●</span></span>
     </footer>
   </main>
@@ -254,9 +284,9 @@
     <form id="camp-form" novalidate>
       <div class="builder-top">
         <div>
-          <div class="panel-overline" id="builder-overline">FIELD CAMP SETUP</div>
+          <div class="panel-overline" id="builder-overline">ARMY WING CAMP SETUP</div>
           <h2 id="builder-title">Create Camp Checklist</h2>
-          <p id="builder-subtitle">Select cadets and define inspection items.</p>
+          <p id="builder-subtitle">Select SD Boys cadets and define turnout &amp; arrival checks.</p>
         </div>
         <button class="dialog-close" type="button" data-close-builder aria-label="Close">×</button>
       </div>
@@ -265,16 +295,17 @@
         <div id="builder-error" class="builder-error" role="alert" hidden></div>
 
         <label class="form-field">
-          <span>Camp / List Name</span>
-          <input id="camp-name" type="text" placeholder="e.g. Republic Day ATC Camp" maxlength="60">
+          <span>Camp / Parade Name</span>
+          <input id="camp-name" type="text" placeholder="e.g. CATC / ATC Army Wing Camp" maxlength="60">
         </label>
 
         <label class="form-field">
-          <span>Inspection / Check-in Items</span>
+          <span>Turnout &amp; Check-in Items</span>
           <textarea id="camp-checks" rows="4" placeholder="One check per line">Arrived
 Hair cut
 Nails trimmed
-Shaved</textarea>
+Clean shaved
+Uniform &amp; Kit</textarea>
           <small>One item per line (or comma-separated). Edit anytime.</small>
         </label>
 
@@ -311,4 +342,5 @@ Shaved</textarea>
   <script src="/static/vendor/xlsx.full.min.js"></script>
   <script src="/static/app.js" defer></script>
 </body>
+
 </html>

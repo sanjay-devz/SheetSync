@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sena-desk-shell-v2';
+const CACHE_NAME = 'bit-ncc-army-boys-v3';
 const SHELL_FILES = [
   '/',
   '/index.html',

@@ -143,8 +143,8 @@ function syncEmptyImportVisibility() {
   const campCopy = $('camp-empty-copy');
   if (campCopy) {
     campCopy.textContent = hasRecords
-      ? 'Create a named camp list, select cadets from your roster, and track inspection checks as personnel report in.'
-      : 'Import your enrollment Excel workbook first, then create a camp checklist and add cadets.';
+      ? 'Create a camp checklist, select SD Boys cadets from your roster, and verify haircut, shave, uniform, and arrival on the ground.'
+      : 'Import your NCC Army Wing Boys Excel workbook first, then create a camp checklist and add cadets.';
   }
 }
 
@@ -155,16 +155,16 @@ function updateSummary() {
   $('districts').textContent = countBy('City').size.toLocaleString();
   $('group-hq').textContent = mostCommon('Group Name').replace(/^Gp HQ /i, '');
   $('nav-count').textContent = records.length;
-  $('approved-caption').textContent = `${records.length ? Math.round(approved / records.length * 100) : 0}% cleared by unit`;
+  $('approved-caption').textContent = `${records.length ? Math.round(approved / records.length * 100) : 0}% cleared by NCC unit`;
   $('top-sport').textContent = mostCommon('Sportsgames');
   $('top-locality').textContent = mostCommon('Locality');
   $('coverage').textContent = `${new Set(records.map((r) => field(r, 'Enrollment ID')).filter(Boolean)).size} unique IDs`;
   const unitCount = countBy('Group Name').size;
   $('snapshot-note').textContent = records.length
     ? (unitCount > 1
-        ? `Personnel active across ${unitCount} coordinating groups.`
-        : `${approved} of ${records.length} cadets cleared by unit command.`)
-    : 'Import a workbook to activate command metrics.';
+        ? `SD Boys active across ${unitCount} NCC Group HQs.`
+        : `${approved} of ${records.length} Army Wing Boys cadets approved by unit.`)
+    : 'Import the NCC workbook to activate wing metrics.';
   syncEmptyImportVisibility();
 }
 
@@ -257,12 +257,12 @@ function renderTable() {
 }
 
 const detailSections = [
-  ['Cadet Details', ['Name', 'Enrollment ID', 'Gender', 'Dateofbirth', 'Nationality', 'Blood Group', 'Identificationmark', 'Medicalcomp']],
-  ['Contact & Family', ['Mobilenumber', 'Emailid', 'FatherName', 'MotherName', 'Nok Name', 'Nokrelationship', 'Nokcontactnumber']],
-  ['Regimental Enrollment', ['Enrollment Status', 'Group Name', 'Armytype', 'Institutetype', 'Insorschoolname', 'AnoName']],
-  ['Address', ['HouseNo', 'BuildingName', 'Room Number', 'Floor', 'Area', 'City', 'State', 'PinCode', 'Nrs']],
-  ['Activities & Training', ['Sportsgames', 'Cocurricularactivity', 'SkillDevelop Ncc', 'Primary Motivation', 'Dietary Preference', 'Locality']],
-  ['Service Declarations', ['Religion', "Father's EduQual", "Mother's EduQual", 'Father Occupation', 'Mother Occupation', 'Father Annual Income', 'Mother Annual Income', 'Criminalcourt', 'Willingtomilitarytrng', 'Willingtoserverncc', 'Previouslyapplied', 'Dismiss']],
+  ['Cadet Personal Details', ['Name', 'Enrollment ID', 'Gender', 'Dateofbirth', 'Nationality', 'Blood Group', 'Identificationmark', 'Medicalcomp']],
+  ['Contact & Next of Kin', ['Mobilenumber', 'Emailid', 'FatherName', 'MotherName', 'Nok Name', 'Nokrelationship', 'Nokcontactnumber']],
+  ['NCC Unit & Enrollment (Army Wing)', ['Enrollment Status', 'Group Name', 'Armytype', 'Institutetype', 'Insorschoolname', 'AnoName']],
+  ['Permanent Address', ['HouseNo', 'BuildingName', 'Room Number', 'Floor', 'Area', 'City', 'State', 'PinCode', 'Nrs']],
+  ['Sports & NCC Activities', ['Sportsgames', 'Cocurricularactivity', 'SkillDevelop Ncc', 'Primary Motivation', 'Dietary Preference', 'Locality']],
+  ['Willingness & Service Declarations', ['Religion', "Father's EduQual", "Mother's EduQual", 'Father Occupation', 'Mother Occupation', 'Father Annual Income', 'Mother Annual Income', 'Criminalcourt', 'Willingtomilitarytrng', 'Willingtoserverncc', 'Previouslyapplied', 'Dismiss']],
   ['Next of Kin Address', ['NOK House No', 'NOK Building Name', 'NOK Area', 'NOK City', 'NOK state', 'NOK Pincode', 'NOK Nrs']],
   ['Bank Details', ['Bank Account Number', 'BankAccountHolderName', 'Ifsccode']]
 ];
@@ -307,7 +307,7 @@ function openStudentByKey(recordKey) {
     <div class="dialog-heading">
       <div class="dialog-avatar">${escapeHTML(initials(name))}</div>
       <div>
-        <div class="panel-overline">CADET DOSSIER</div>
+        <div class="panel-overline">NCC ARMY WING (BOYS) DOSSIER</div>
         <h2>${escapeHTML(name)}</h2>
         <span class="id-code">${escapeHTML(field(record, 'Enrollment ID') || 'No Enrollment ID')}</span>
       </div>
@@ -364,7 +364,7 @@ function exportCSV() {
   downloadCSV(
     headers,
     filteredRecords.map((record) => headers.map((key) => field(record, key))),
-    'sena-desk-enrollment.csv'
+    'bit-ncc-army-boys-roster.csv'
   );
   showToast(`${filteredRecords.length} ${filteredRecords.length === 1 ? 'record' : 'records'} exported.`);
 }
@@ -659,21 +659,21 @@ function openCampBuilder(campToEdit = null) {
   if (campToEdit && campToEdit.id) {
     editingCampId = campToEdit.id;
     selectedMemberKeys = new Set(campToEdit.memberKeys || []);
-    $('builder-overline').textContent = 'UPDATE FIELD ROSTER';
+    $('builder-overline').textContent = 'UPDATE ARMY WING CAMP';
     $('builder-title').textContent = 'Add / Edit Cadets & Checks';
-    $('builder-subtitle').textContent = 'Add or remove cadets and inspection items without losing check-ins.';
+    $('builder-subtitle').textContent = 'Add or remove SD Boys cadets and turnout checks without losing progress.';
     $('builder-submit').innerHTML = 'Save Changes <span>✓</span>';
     $('camp-name').value = campToEdit.name || '';
     $('camp-checks').value = (campToEdit.checks || []).join('\n');
   } else {
     editingCampId = null;
     selectedMemberKeys = new Set();
-    $('builder-overline').textContent = 'FIELD CAMP SETUP';
+    $('builder-overline').textContent = 'ARMY WING CAMP SETUP';
     $('builder-title').textContent = 'Create Camp Checklist';
-    $('builder-subtitle').textContent = 'Select cadets and define inspection items.';
+    $('builder-subtitle').textContent = 'Select SD Boys cadets and define turnout & arrival checks.';
     $('builder-submit').innerHTML = 'Create List <span>↗</span>';
     $('camp-name').value = '';
-    $('camp-checks').value = 'Arrived\nHair cut\nNails trimmed\nShaved';
+    $('camp-checks').value = 'Arrived\nHair cut\nNails trimmed\nClean shaved\nUniform & Kit';
   }
 
   renderMemberPicker();

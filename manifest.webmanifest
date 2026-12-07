@@ -1,7 +1,7 @@
 {
-  "name": "Sena Desk — Indian Army Enrollment Command",
-  "short_name": "Sena Desk",
-  "description": "Indian Army & cadet enrollment roster and field camp check-in stored privately on this device.",
+  "name": "BIT NCC — Army Wing (Boys)",
+  "short_name": "BIT NCC",
+  "description": "BIT NCC Army Wing (Boys) Senior Division enrollment roster and camp check-in stored privately on this device.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
